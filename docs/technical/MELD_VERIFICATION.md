@@ -26,3 +26,15 @@ Preserve the official split files and original IDs. Use the split together with 
 - Scope: Filename matching covered the development archive. Full decoding covered one matched clip. Training and test media have yet to be audited.
 
 Build the manifest from annotation rows. Mark the missing clip as `missing_media` and exclude archive clips without annotations from evaluation.
+
+## Manifest Validation
+
+The manifest preserves one row per annotation and checks the expected MP4 path against the corresponding split archive.
+
+| Split | Annotation rows | Present in archive | Missing media |
+| --- | ---: | ---: | ---: |
+| train | 9989 | 9989 | 0 |
+| dev | 1109 | 1108 | 1 |
+| test | 2610 | 2610 | 0 |
+
+Archive paths with a leading `./` are normalized. macOS `._` metadata entries are excluded. These counts verify filename matches. Full media decoding was checked on one development clip.
