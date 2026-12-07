@@ -38,3 +38,12 @@ The manifest preserves one row per annotation and checks the expected MP4 path a
 | test | 2610 | 2610 | 0 |
 
 Archive paths with a leading `./` are normalized. macOS `._` metadata entries are excluded. These counts verify filename matches. Full media decoding was checked on one development clip.
+
+## Development Split Audio Extraction
+
+- Manifest records processed: 1,109
+- WAV files produced: 1,108
+- Missing media: 1 (`dev_splits_complete/dia110_utt7.mp4`)
+- Extraction failures: 0
+
+Audio was exported as 16 kHz, mono, 16-bit PCM WAV. Generated files are stored locally under `data/processed/meld/audio/dev/`.
