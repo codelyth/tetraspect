@@ -1,0 +1,29 @@
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local IDE settings
+.idea/
+
+# Local secrets and sensitive files
+.env
+.env.*
+!.env.example
+/secrets/
+/private/
+*.pem
+*.key
+
+# Local datasets and model artifacts
+/data/*
+!/data/README.md
+/models/*
+!/models/README.md
+!/models/manifest.json
+
+# Local experiment outputs and caches
+/results/*
+!/results/README.md
+/.cache/
