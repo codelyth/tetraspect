@@ -1,5 +1,6 @@
 import shutil
 import tarfile
+import subprocess
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
 
@@ -38,8 +39,13 @@ def extract_dev_audio_batch(
                 with source, source_path.open("wb") as target:
                     shutil.copyfileobj(source, target)
 
-                extract_audio(source_path, output_dir / f"{clip_path.stem}.wav")
-                statuses[clip_key] = "extracted"
+                try:
+                    extract_audio(source_path, output_dir / f"{clip_path.stem}.wav")
+                except subprocess.CalledProcessError:
+                    statuses[clip_key] = "extraction_failed"
+                else:
+                    statuses[clip_key] = "extracted"
+
                 pending.remove(clip_key)
 
                 if not pending:
